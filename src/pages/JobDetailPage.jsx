@@ -100,7 +100,94 @@ function JobDetailPage() {
             </div>
 
             <div className="comments-section">
-              <p className="detail-label">Comments    </div>
+              <p className="detail-label">Comments</p>
+
+              <form onSubmit={handleAddComment} className="comment-form">
+                <textarea
+                  value={newComment}
+                  onChange={(e) => setNewComment(e.target.value)}
+                  placeholder="Add a comment..."
+                  rows={2}
+                />
+                <button type="submit" className="edit-btn">Add</button>
+              </form>
+
+              {comments.length === 0 && <p>No comments yet</p>}
+
+              {comments.map((c) => (
+                <div key={c._id} className="comment-item">
+                  <p>{c.content}</p>
+                  <div className="comment-meta">
+                    <span>{new Date(c.createdAt).toLocaleString()}</span>
+                    <button
+                      onClick={() => handleDeleteComment(c._id)}
+                      className="delete-btn"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <form onSubmit={handleUpdate} className="edit-form">
+            <h3 className="edit-title">Edit Application</h3>
+
+            <div className="form-field">
+              <label>Company</label>
+              <input
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label>Role</label>
+              <input
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                required
+              />
+            </div>
+
+            <div className="form-field">
+              <label>Status</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                <option>Applied</option>
+                <option>Interview</option>
+                <option>Offer</option>
+                <option>Rejected</option>
+              </select>
+            </div>
+
+            <div className="form-field">
+              <label>Notes</label>
+              <textarea
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+                rows={3}
+              />
+            </div>
+
+            <div className="detail-actions">
+              <button type="submit" className="edit-btn">Save</button>
+              <button
+                type="button"
+                onClick={() => setIsEditing(false)}
+                className="cancel-btn"
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
   );
 }
 
