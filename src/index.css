@@ -455,3 +455,64 @@ body {
   padding: 2rem;
   color: #666;
 }
+
+
+.comments-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eee;
+}
+
+.comment-form {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0.6rem 0 1rem;
+}
+
+.comment-form textarea {
+  flex: 1;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.comment-form textarea:focus {
+  outline: none;
+  border-color: #1a1a2e;
+}
+
+.comment-form button {
+  padding: 0.6rem 1.2rem;
+  white-space: nowrap;
+  align-self: flex-start;
+}
+
+.comment-item {
+  background-color: #f9f9fb;
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.comment-item p {
+  color: #333;
+  margin-bottom: 0.4rem;
+}
+
+.comment-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.comment-meta .delete-btn {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.75rem;
+  border-radius: 6px;
+}
